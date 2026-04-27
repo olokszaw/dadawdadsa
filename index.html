@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KeyGen — Вход</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080810;
+    --surface: #0f0f1a;
+    --border: #1c1c30;
+    --accent: #4f46e5;
+    --accent2: #06b6d4;
+    --text: #f0f0ff;
+    --muted: #4a4a6a;
+    --error: #ff4466;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    overflow: hidden;
+  }
+
+  /* Animated background grid */
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(79,70,229,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79,70,229,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridShift 20s linear infinite;
+  }
+
+  @keyframes gridShift {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(60px, 60px); }
+  }
+
+  /* Glowing orbs */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    animation: orbPulse 8s ease-in-out infinite alternate;
+  }
+  .orb-1 {
+    width: 400px; height: 400px;
+    background: rgba(79,70,229,0.12);
+    top: -100px; left: -100px;
+    animation-delay: 0s;
+  }
+  .orb-2 {
+    width: 300px; height: 300px;
+    background: rgba(6,182,212,0.08);
+    bottom: -80px; right: -80px;
+    animation-delay: 4s;
+  }
+
+  @keyframes orbPulse {
+    from { opacity: 0.5; transform: scale(1); }
+    to { opacity: 1; transform: scale(1.2); }
+  }
+
+  /* Center layout */
+  .page {
+    position: relative;
+    z-index: 1;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 400px;
+    padding: 48px 40px;
+    background: rgba(15,15,26,0.8);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    animation: cardIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent);
+    animation: blink 2s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 32px;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #f0f0ff 0%, #a5a0ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.05em;
+  }
+
+  .field {
+    margin-bottom: 16px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .field input {
+    width: 100%;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.05em;
+  }
+
+  .field input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(79,70,229,0.12);
+  }
+
+  .field input::placeholder { color: var(--muted); }
+
+  .btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 8px;
+    background: var(--accent);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s, box-shadow 0.2s;
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 30px rgba(79,70,229,0.4);
+  }
+
+  .btn:active { transform: translateY(0); }
+
+  .btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .btn.loading {
+    pointer-events: none;
+    opacity: 0.7;
+  }
+
+  .btn.loading::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 18px; height: 18px;
+    margin: -9px 0 0 -9px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .error-msg {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: rgba(255,68,102,0.08);
+    border: 1px solid rgba(255,68,102,0.2);
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--error);
+    text-align: center;
+    animation: shake 0.3s ease;
+    display: none;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  .error-msg.show { display: block; }
+
+  .footer {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 10px;
+    color: #2a2a40;
+    letter-spacing: 0.1em;
+  }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<div class="page">
+  <div class="card">
+    <div class="logo">
+      <div class="logo-dot"></div>
+      KeyGen Pro
+    </div>
+
+    <h1>Вход в<br>систему</h1>
+    <p class="subtitle">Введите данные для доступа к генератору</p>
+
+    <div class="field">
+      <label>Логин</label>
+      <input type="text" id="loginInput" placeholder="username" autocomplete="off">
+    </div>
+
+    <div class="field">
+      <label>Пароль</label>
+      <input type="password" id="passInput" placeholder="••••••••" autocomplete="off">
+    </div>
+
+    <button class="btn" id="loginBtn" onclick="doLogin()">
+      <span id="btnText">Войти</span>
+    </button>
+
+    <div class="error-msg" id="errorMsg">Неверный логин или пароль</div>
+
+    <div class="footer">PROTECTED ACCESS · v1.0</div>
+  </div>
+</div>
+
+<script>
+  // ─── ПОЛЬЗОВАТЕЛИ ─────────────────────────────────────────────────────────
+  // Добавляй сюда покупателей: { user: "логин", pass: "пароль" }
+  const USERS = [
+    { user: "admin",  pass: "admin123" },
+    { user: "client1", pass: "pass001" },
+    { user: "client2", pass: "pass002" },
+    // ... добавляй сколько угодно
+  ];
+  // ──────────────────────────────────────────────────────────────────────────
+
+  document.getElementById('passInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') doLogin();
+  });
+
+  function doLogin() {
+    const u = document.getElementById('loginInput').value.trim();
+    const p = document.getElementById('passInput').value.trim();
+    const btn = document.getElementById('loginBtn');
+    const err = document.getElementById('errorMsg');
+    const txt = document.getElementById('btnText');
+
+    btn.classList.add('loading');
+    txt.style.opacity = '0';
+    err.classList.remove('show');
+
+    setTimeout(() => {
+      const found = USERS.find(x => x.user === u && x.pass === p);
+      btn.classList.remove('loading');
+      txt.style.opacity = '1';
+
+      if (found) {
+        sessionStorage.setItem('kg_auth', btoa(u + ':' + Date.now()));
+        sessionStorage.setItem('kg_user', u);
+        // Анимация выхода
+        document.querySelector('.card').style.animation = 'cardOut 0.4s cubic-bezier(0.16,1,0.3,1) forwards';
+        setTimeout(() => { window.location.href = 'app.html'; }, 380);
+      } else {
+        err.classList.add('show');
+        document.getElementById('passInput').value = '';
+        document.getElementById('passInput').focus();
+      }
+    }, 600);
+  }
+
+  // Если уже авторизован — редирект
+  if (sessionStorage.getItem('kg_auth')) {
+    window.location.href = 'app.html';
+  }
+</script>
+
+<style>
+  @keyframes cardOut {
+    to { opacity: 0; transform: translateY(-20px) scale(0.97); }
+  }
+</style>
+</body>
+</html>
